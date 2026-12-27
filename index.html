@@ -135,6 +135,13 @@ nav a{font-size:15px}nav{column-gap:16px}nav b{flex-basis:100%;text-align:right}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .scr img,.lcd img{height:auto;aspect-ratio:3/4}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:24px;border-radius:18px;background:#04211f}
+.book{width:100%;max-width:500px;justify-self:center}.book img{width:100%;height:auto;aspect-ratio:12/17;border-radius:10px;background:#fff;box-shadow:0 10px 34px #0003}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.turn button{min-width:6.5em;min-height:48px;border:0;border-radius:14px;background:#04312e;color:#fff;font:inherit;font-weight:700;cursor:pointer}.turn button:disabled{opacity:.4;cursor:default}
+.turn button:focus-visible,.jump select:focus-visible,.save:focus-visible,.film:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.jump{display:grid;gap:6px;max-width:340px;margin-top:22px;font-weight:700}.jump select{min-height:48px;padding:0 14px;border:1px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
+.get.save{margin-top:20px;background:#04312e;color:#fff}
 </style>
 </head>
 <body>
@@ -142,10 +149,12 @@ nav a{font-size:15px}nav{column-gap:16px}nav b{flex-basis:100%;text-align:right}
 <header class="top">
   <nav aria-label="ניווט באתר">
     <b>UNIWA V2000</b>
+    <a href="#video">סרטון</a>
     <a href="#choice">בחירת גרסה</a>
     <a href="#maps">ניווט ותחבורה</a>
     <a href="#torah">תורה ותפילה</a>
     <a href="#install">התקנה</a>
+    <a href="#guide">מדריך</a>
     <a href="#download">הורדה</a>
   </nav>
   <div class="hero">
@@ -168,6 +177,13 @@ nav a{font-size:15px}nav{column-gap:16px}nav b{flex-basis:100%;text-align:right}
 </header>
 
 <main>
+<section class="band" id="video">
+  <div class="in">
+    <h2>סרטון סקירה</h2>
+    <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="img/video.webp" aria-label="סרטון סקירה של הקושחה, דקה ו-12 שניות"><source src="UNIWA_V2000_video.mp4" type="video/mp4"><a href="UNIWA_V2000_video.mp4">לצפייה בסרטון</a></video>
+  </div>
+</section>
+
 <section class="band field" id="choice">
   <div class="in two">
     <div>
@@ -285,6 +301,21 @@ nav a{font-size:15px}nav{column-gap:16px}nav b{flex-basis:100%;text-align:right}
   </div>
 </section>
 
+<section class="band field" id="guide">
+  <div class="in two">
+    <div>
+      <h2>מדריך למשתמש</h2>
+      <p>הסבר על כל חלק בטלפון, עם צילומי מסך. אפשר לדפדף כאן, או להוריד ולהדפיס.</p>
+      <label class="jump" for="book-jump">מעבר לפרק<select id="book-jump"><option value="1">שער</option><option value="2">תוכן העניינים</option><option value="3">1. הכירו את הטלפון</option><option value="4">2. מתחילים</option><option value="7">3. מסך הבית, נעילה ותפריט</option><option value="9">4. שיחות</option><option value="11">5. אנשי קשר</option><option value="14">6. הודעות</option><option value="15">7. הקלדה, מילון והעתקה</option><option value="17">8. לוח שנה וזמני היום</option><option value="18">9. שעון ומעורר</option><option value="18">10. פרופילים ותפילה</option><option value="19">11. מוזיקה, תמונות והקלטות</option><option value="21">12. כלים</option><option value="23">13. סידורון</option><option value="24">14. קורא ספרים</option><option value="25">15. מפות וניווט</option><option value="28">16. תחבורה ציבורית</option><option value="29">17. בלוטות'</option><option value="30">18. הגדרות</option><option value="32">19. אבטחה, פרטיות וחירום</option><option value="33">20. גיבוי, שחזור ואיפוס</option><option value="35">21. פתרון תקלות</option><option value="37">אינדקס</option></select></label>
+      <a class="get save" href="UNIWA_V2000_manual.pdf" download="מדריך למשתמש - UNIWA V2000.pdf">הורדת המדריך (PDF, 2.2MB)</a>
+    </div>
+    <div class="book" role="group" aria-label="המדריך למשתמש">
+      <img id="book-page" src="img/manual/01.webp" width="960" height="1360" loading="lazy" alt="המדריך למשתמש, עמוד 1 מתוך 38">
+      <div class="turn"><button type="button" id="book-prev" disabled>הקודם</button><span id="book-num" role="status">עמוד 1 מתוך 38</span><button type="button" id="book-next">הבא</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="download">
   <div class="in">
     <h2>הורדה</h2>
@@ -346,6 +377,24 @@ for (const id in LINKS) {
   if (!LINKS[id]) continue;
   const a = document.getElementById(id);
   a.href = LINKS[id]; a.target = "_blank"; a.rel = "noopener"; a.textContent = "הורדה";
+}
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id), img = $("book-page"), jump = $("book-jump"), LAST = 38;
+  const file = n => "img/manual/" + String(n).padStart(2, "0") + ".webp";
+  let page = 1;
+  const show = n => {
+    page = Math.min(LAST, Math.max(1, n));
+    const text = "עמוד " + page + " מתוך " + LAST;
+    img.src = file(page); img.alt = "המדריך למשתמש, " + text; $("book-num").textContent = text;
+    $("book-prev").disabled = page === 1; $("book-next").disabled = page === LAST;
+    if (page < LAST) new Image().src = file(page + 1);
+  };
+  const sync = () => { let at = 0; [...jump.options].forEach((o, i) => { if (+o.value <= page) at = i; }); jump.selectedIndex = at; };
+  $("book-prev").onclick = () => { show(page - 1); sync(); };
+  $("book-next").onclick = () => { show(page + 1); sync(); };
+  jump.onchange = () => show(+jump.value);
 }
 
 const ask = document.getElementById("ask"), askMsg = document.getElementById("ask-msg");
